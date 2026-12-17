@@ -1,0 +1,1339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCADE NEXUS</title>
+<style>
+:root {
+  --bg:#090817;
+  --panel:#111027;
+  --panel2:#171533;
+  --purple:#9b5cff;
+  --blue:#36b9ff;
+  --text:#f4f1ff;
+  --muted:#9b97b8;
+  --line:rgba(160,139,255,.16);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  background:
+  radial-gradient(ellipse at 75% -10%,rgba(91,55,190,.25),transparent 42%),
+  radial-gradient(ellipse at 10% 40%,rgba(22,105,173,.12),transparent 38%),
+  var(--bg);
+  color:var(--text);font-family:Arial,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+  width:248px;flex-shrink:0;padding:27px 18px;
+  border-right:1px solid var(--line);
+  background:rgba(10,9,27,.85);
+  display:flex;flex-direction:column;gap:28px;
+}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px}
+.brand-mark{
+  width:39px;height:39px;border-radius:13px;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  display:grid;place-items:center;
+  box-shadow:0 0 25px #8054ff66;
+  font-size:20px;font-weight:900;
+}
+.brand-name{font-size:15px;font-weight:850;letter-spacing:1.6px}
+.brand-name span{
+  display:block;color:#a9a0d4;font-size:9px;
+  letter-spacing:3px;margin-top:3px;
+}
+.nav-label{
+  color:#716d91;font-size:10px;font-weight:800;
+  letter-spacing:1.8px;padding:0 12px;margin-bottom:8px;
+}
+.nav{display:grid;gap:6px}
+.nav button{
+  border:0;background:transparent;color:var(--muted);
+  padding:12px;border-radius:11px;text-align:left;
+  display:flex;align-items:center;gap:13px;transition:.2s;
+}
+.nav button:hover,.nav button.active{
+  background:linear-gradient(100deg,rgba(146,83,255,.2),rgba(54,185,255,.08));
+  color:white;
+}
+.nav button.active{box-shadow:inset 2px 0 var(--purple)}
+.nav .ico{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{
+  margin-top:auto;border:1px solid var(--line);
+  background:linear-gradient(145deg,#171333,#10162c);
+  padding:15px;border-radius:15px;
+}
+.sidebar-bottom strong{font-size:12px}
+.sidebar-bottom p{
+  font-size:11px;line-height:1.5;
+  color:var(--muted);margin:7px 0 0;
+}
+
+/* MAIN */
+.main{flex:1;min-width:0;padding:27px clamp(18px,4vw,48px) 42px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;margin-bottom:34px;
+}
+.search{position:relative;width:min(440px,58vw)}
+.search input{
+  width:100%;padding:13px 16px 13px 43px;
+  border:1px solid var(--line);border-radius:12px;
+  background:#111027c9;color:var(--text);outline:none;
+}
+.search input:focus{border-color:#9362ff;box-shadow:0 0 0 3px #8d5cff20}
+.search span{position:absolute;left:15px;top:11px;color:#8f8aaa}
+.top-actions{display:flex;align-items:center;gap:10px}
+.status{
+  font-size:11px;color:#9e9ab8;
+  border:1px solid var(--line);border-radius:30px;
+  padding:9px 12px;white-space:nowrap;
+}
+.status i{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#48e6bd;margin-right:7px;box-shadow:0 0 9px #48e6bd;
+}
+.avatar{
+  width:37px;height:37px;border-radius:12px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#673cba,#176eaa);font-weight:800;
+}
+
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(151,119,255,.25);
+  border-radius:22px;padding:clamp(25px,4vw,43px);
+  background:linear-gradient(110deg,rgba(62,34,120,.82),rgba(17,34,76,.88) 65%,rgba(13,20,47,.9));
+  box-shadow:0 0 28px rgba(139,83,255,.22);margin-bottom:35px;
+}
+.hero:before{
+  content:"";position:absolute;width:280px;height:280px;
+  right:9%;top:-150px;border-radius:50%;
+  background:#9c4dff33;box-shadow:0 0 90px #9c4dff55;
+}
+.hero-content{position:relative;z-index:1;max-width:620px}
+.eyebrow{
+  font-size:10px;letter-spacing:2.5px;font-weight:850;
+  color:#c4a9ff;text-transform:uppercase;
+}
+.hero h1{font-size:clamp(31px,5vw,53px);line-height:1.04;margin:14px 0 12px;letter-spacing:-1.8px}
+.hero h1 span{
+  background:linear-gradient(90deg,#c18bff,#66caff);
+  background-clip:text;color:transparent;
+}
+.hero p{color:#c1bddb;max-width:480px;line-height:1.65;font-size:14px;margin:0 0 23px}
+.primary-btn{
+  border:0;border-radius:10px;padding:12px 18px;
+  background:linear-gradient(100deg,#9855ff,#388ff5);
+  color:white;font-weight:750;box-shadow:0 8px 25px #754bdb40;transition:.2s;
+}
+.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+
+/* SECTIONS */
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:end;gap:15px;margin-bottom:17px;
+}
+.section-head h2{font-size:19px;margin:0 0 5px}
+.section-head p{font-size:12px;color:var(--muted);margin:0}
+.section-link{border:0;background:transparent;color:#b99aff;font-size:12px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:29px}
+.chip{
+  padding:9px 14px;border:1px solid var(--line);
+  border-radius:30px;color:#aaa5c5;background:#111027;font-size:11px;transition:.2s;
+}
+.chip:hover,.chip.active{
+  color:white;border-color:#9464ff;background:#6c42bd35;box-shadow:0 0 18px #8755ff20;
+}
+
+/* GAME CARDS */
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.game-card{
+  min-height:190px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(145deg,#17142f,#10182b);
+  overflow:hidden;transition:.22s;cursor:pointer;
+}
+.game-card:hover{
+  transform:translateY(-4px);border-color:#9364ed88;
+  box-shadow:0 12px 30px #0005,0 0 28px #8755ff22;
+}
+.card-art{
+  height:112px;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 70%,#7846cf66,transparent 58%),linear-gradient(120deg,#211641,#122a4b);
+}
+.card-art.blue{background:radial-gradient(circle at 50% 70%,#248ac866,transparent 58%),linear-gradient(120deg,#142044,#102e43)}
+.card-art.pink{background:radial-gradient(circle at 50% 70%,#b04bba66,transparent 58%),linear-gradient(120deg,#30183d,#20234a)}
+.art-icon{font-size:42px;filter:drop-shadow(0 0 18px #9c78ff99)}
+.coming{
+  position:absolute;top:11px;right:11px;font-size:9px;letter-spacing:1px;
+  color:#d4c8ff;background:#17102ebd;border:1px solid #a68aff55;
+  padding:5px 8px;border-radius:20px;
+}
+.card-info{padding:13px 14px}
+.card-info strong{font-size:13px}
+.card-info p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.empty-note{display:none;color:var(--muted);font-size:13px;padding:20px 0}
+.footer{
+  margin-top:42px;border-top:1px solid var(--line);
+  padding-top:18px;color:#777391;font-size:10px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+
+/* OTHER PAGES */
+.page-title{font-size:28px;margin:4px 0 8px}
+.page-sub{color:var(--muted);font-size:13px;margin:0 0 25px}
+.mobile-menu{display:none}
+.mobile-brand{display:none}
+
+/* GAME SCREEN */
+#gamePage{display:none}
+.game-top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin-bottom:18px;
+}
+.game-top h1{font-size:25px;margin:0;color:#c4a9ff}
+.game-back{
+  background:#171533;border:1px solid var(--line);
+  color:white;padding:11px 16px;border-radius:10px;
+}
+.game-back:hover{border-color:var(--purple)}
+.game-panel{
+  border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(145deg,#14122c,#0d1325);
+  padding:17px;box-shadow:0 0 30px #7048cc18;
+}
+.game-hud{
+  display:flex;gap:22px;justify-content:center;flex-wrap:wrap;
+  padding:5px 0 15px;color:#c8c3e0;font-size:13px;
+}
+.game-hud b{color:#fff}
+#gameCanvas{
+  width:100%;max-width:900px;display:block;margin:auto;
+  height:auto;aspect-ratio:16/9;background:#080817;
+  border:1px solid #6652c8;border-radius:12px;
+  touch-action:none;
+}
+.game-help{text-align:center;color:#aaa5c5;font-size:12px;line-height:1.6;margin:13px 0 4px}
+.game-message{text-align:center;color:#d4c1ff;font-size:14px;min-height:22px;margin:12px}
+.game-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.game-actions button{
+  border:1px solid #51449a;background:#201b45;color:white;
+  padding:11px 17px;border-radius:10px;
+}
+.game-actions button:hover{background:#49327f}
+.game-actions .main-action{background:linear-gradient(100deg,#9855ff,#388ff5);border:0}
+.touch-controls{
+  display:none;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:15px;
+}
+.touch-controls button{
+  min-width:56px;min-height:45px;border:1px solid #6254a8;
+  border-radius:10px;background:#211b48;color:white;font-size:17px;
+  touch-action:none;
+}
+.settings-option{
+  padding:16px;border:1px solid var(--line);border-radius:12px;
+  margin-bottom:12px;background:#111027;
+}
+.settings-option p{color:var(--muted);font-size:12px}
+
+/* VERITY CLICKER */
+#verityClickerControls{
+  display:none;text-align:center;margin:15px auto;max-width:600px;
+}
+.verity-shop-buttons{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+}
+.verity-shop-buttons button{
+  border:1px solid #51449a;background:#201b45;color:white;
+  padding:12px 16px;border-radius:10px;
+}
+.verity-shop-buttons button:hover{background:#49327f}
+.verity-shop-buttons .main-action{
+  background:linear-gradient(100deg,#9855ff,#388ff5);border:0;
+}
+.verity-clicker-info{color:#ffe477;font-size:13px;margin-top:12px}
+@media(max-width:900px){
+  .sidebar{width:215px}
+  .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .app{display:block}
+  .sidebar{
+    position:fixed;z-index:5;left:0;top:0;bottom:0;width:260px;
+    transform:translateX(-105%);transition:.25s;box-shadow:20px 0 50px #0008;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .main{padding:17px 16px 30px}
+  .topbar{margin-bottom:23px}
+  .mobile-menu{
+    display:grid;place-items:center;width:37px;height:37px;
+    border:1px solid var(--line);border-radius:10px;background:#111027;color:white;
+  }
+  .mobile-brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:12px}
+  .search{width:auto;flex:1}
+  .search input{padding:11px 10px 11px 35px;font-size:12px}
+  .search span{left:11px;top:9px}
+  .status{display:none}
+  .hero{padding:27px 23px}
+  .hero h1{font-size:35px}
+  .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .game-card{min-height:175px}
+  .card-art{height:100px}
+  .game-panel{padding:9px}
+  .touch-controls{display:flex}
+}
+@media(max-width:390px){
+  .feature-grid{grid-template-columns:1fr}
+  .top-actions{gap:6px}
+  .avatar{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-mark">A</div>
+    <div class="brand-name">
+      ARCADE NEXUS
+      <span>YOUR BROWSER ARCADE</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="nav-label">MENU</div>
+    <nav class="nav">
+      <button class="active" data-page="Home"><span class="ico">⌂</span>Home</button>
+      <button data-page="Discover"><span class="ico">◈</span>Discover</button>
+      <button data-page="Categories"><span class="ico">▦</span>Categories</button>
+      <button data-page="Favorites"><span class="ico">☆</span>Favorites</button>
+      <button data-page="Recently Played"><span class="ico">◷</span>Recently Played</button>
+    </nav>
+  </div>
+
+  <div>
+    <div class="nav-label">PERSONAL</div>
+    <nav class="nav">
+      <button data-page="Settings"><span class="ico">⚙</span>Settings</button>
+    </nav>
+  </div>
+
+  <div class="sidebar-bottom">
+    <strong>🚀 Eight games available</strong>
+    <p>Choose a game from the arcade and start playing. More adventures can be added later.</p>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <button class="mobile-menu" id="menuBtn">☰</button>
+  <div class="mobile-brand">
+    <div class="brand-mark" style="width:30px;height:30px">A</div>
+    ARCADE NEXUS
+  </div>
+  <label class="search">
+    <span>⌕</span>
+    <input id="searchInput" type="search" placeholder="Search games...">
+  </label>
+  <div class="top-actions">
+    <div class="status"><i></i>ARCADE ONLINE</div>
+    <div class="avatar">A</div>
+  </div>
+</header>
+
+<section id="homePage">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">WELCOME TO YOUR ARCADE</div>
+      <h1>PLAY BEYOND<br><span>LIMITS.</span></h1>
+      <p>Your next favourite browser game is waiting. Explore the arcade, discover new worlds and get ready to play.</p>
+      <button class="primary-btn" id="exploreBtn">Explore the arcade →</button>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div><h2>Browse categories</h2><p>Find the kind of game you're in the mood for.</p></div>
+  </div>
+
+  <div class="categories" id="categories">
+    <button class="chip active" data-category="All">✦ All</button>
+    <button class="chip" data-category="Action">⚡ Action</button>
+    <button class="chip" data-category="Adventure">🧭 Adventure</button>
+    <button class="chip" data-category="Racing">🏎 Racing</button>
+    <button class="chip" data-category="Puzzle">🧩 Puzzle</button>
+    <button class="chip" data-category="Arcade">👾 Arcade</button>
+  </div>
+
+  <div class="section-head">
+    <div><h2 id="gamesHeading">Featured games</h2><p id="gamesSub">Eight games are ready to play.</p></div>
+    <button class="section-link" id="viewAll">View all →</button>
+  </div>
+
+  <div class="feature-grid" id="gameGrid">
+    <article class="game-card" data-name="Neon Runner" data-category="Action" data-game="runner">
+      <div class="card-art"><span class="art-icon">🏃</span><span class="coming">PLAY NOW</span></div>
+      <div class="card-info"><strong>Neon Runner</strong><p>Action · Endless runner</p></div>
+    </article>
+    <article class="game-card" data-name="Galaxy Drift" data-category="Racing" data-game="galaxy">
+      <div class="card-art blue"><span class="art-icon">🚀</span><span class="coming">PLAY NOW</span></div>
+      <div class="card-info"><strong>Galaxy Drift</strong><p>Racing · Space</p></div>
+    </article>
+    <article class="game-card" data-name="Mystic Maze" data-category="Puzzle" data-game="maze">
+      <div class="card-art pink"><span class="art-icon">🧩</span><span class="coming">PLAY NOW</span></div>
+      <div class="card-info"><strong>Mystic Maze</strong><p>Puzzle · Brain teaser</p></div>
+    </article>
+    <article class="game-card" data-name="Pixel Quest" data-category="Adventure" data-game="quest">
+      <div class="card-art blue"><span class="art-icon">🗡️</span><span class="coming">PLAY NOW</span></div>
+      <div class="card-info"><strong>Pixel Quest</strong><p>Adventure · Exploration</p></div>
+    </article>
+    <article class="game-card" data-name="Cyber Blocks" data-category="Arcade" data-game="blocks">
+      <div class="card-art pink"><span class="art-icon">👾</span><span class="coming">PLAY NOW</span></div>
+      <div class="card-info"><strong>Cyber Blocks</strong><p>Arcade · Classic</p></div>
+    </article>
+    <article class="game-card" data-name="Turbo Track" data-category="Racing" data-game="turbo">
+      <div class="card-art"><span class="art-icon">🏎️</span><span class="coming">PLAY NOW</span></div>
+      <div class="card-info"><strong>Turbo Track</strong><p>Racing · Time trial</p></div>
+    </article>
+    <article class="game-card" data-name="Find the Veritys" data-category="Puzzle" data-game="verityhunt">
+      <div class="card-art pink"><span class="art-icon">🟡</span><span class="coming">PLAY NOW</span></div>
+      <div class="card-info"><strong>Find the Veritys</strong><p>Puzzle · Hidden characters</p></div>
+    </article>
+    <article class="game-card" data-name="Verity Clicker" data-category="Arcade" data-game="verityclicker">
+      <div class="card-art blue"><span class="art-icon">🟡</span><span class="coming">PLAY NOW</span></div>
+      <div class="card-info"><strong>Verity Clicker</strong><p>Arcade · Clicker game</p></div>
+    </article>
+  </div>
+  <div class="empty-note" id="emptyNote">No games match your search.</div>
+</section>
+
+<section id="otherPage" hidden>
+  <h1 class="page-title" id="otherTitle">Discover</h1>
+  <p class="page-sub" id="otherSub">Explore what's waiting in the arcade.</p>
+  <div class="feature-grid" id="otherGrid"></div>
+</section>
+
+<section id="gamePage">
+  <div class="game-top">
+    <h1 id="gameTitle">NEON RUNNER</h1>
+    <button class="game-back" id="backToArcade">← Back to arcade</button>
+  </div>
+  <div class="game-panel">
+    <div class="game-hud">
+      <span>Score: <b id="score">0</b></span>
+      <span>Best: <b id="best">0</b></span>
+      <span id="levelLabel">Level: <b id="level">1</b></span>
+    </div>
+    <canvas id="gameCanvas" width="900" height="506"></canvas>
+    <div class="game-message" id="gameMessage">Get ready!</div>
+    <div class="game-help" id="gameHelp"></div>
+
+    <div id="verityClickerControls">
+      <h2 style="color:#ffe477">VERITY SHOP</h2>
+      <p style="color:#c8c3e0">Spend your Verity Coins on upgrades!</p>
+      <div class="verity-shop-buttons">
+        <button class="main-action" id="buyClickUpgrade">⚡ Upgrade Click</button>
+        <button id="buyAutoUpgrade">🤖 Auto Click</button>
+      </div>
+      <div class="verity-clicker-info" id="verityShopInfo"></div>
+    </div>
+
+    <div class="touch-controls" id="touchControls">
+      <button data-touch="left">◀</button>
+      <button data-touch="up">▲</button>
+      <button data-touch="down">▼</button>
+      <button data-touch="right">▶</button>
+      <button data-touch="jump">JUMP</button>
+    </div>
+    <div class="game-actions">
+      <button class="main-action" id="restartGame">↻ Restart game</button>
+      <button id="pauseGame">Ⅱ Pause</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>© 2026 ARCADE NEXUS</span>
+  <span>BUILT FOR THE LOVE OF GAMES ✦</span>
+</footer>
+</main>
+</div>
+
+<script>
+/* WEBSITE NAVIGATION */
+const sidebar=document.getElementById('sidebar');
+const homePage=document.getElementById('homePage');
+const otherPage=document.getElementById('otherPage');
+const gamePage=document.getElementById('gamePage');
+const cards=[...document.querySelectorAll('#gameGrid .game-card')];
+const search=document.getElementById('searchInput');
+let activeCategory='All';
+
+const descriptions={
+Discover:'Explore all eight playable games.',
+Categories:'Choose a genre and find your next game.',
+Favorites:'Your saved games appear here.',
+'Recently Played':'Your recently played games appear here.',
+Settings:'Arcade preferences and options.'
+};
+
+function showPage(page){
+  stopGame();
+  document.querySelectorAll('.nav button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===page);
+  });
+  sidebar.classList.remove('open');
+  gamePage.style.display='none';
+
+  if(page==='Home'){
+    homePage.hidden=false;otherPage.hidden=true;return;
+  }
+
+  homePage.hidden=true;otherPage.hidden=false;
+  document.getElementById('otherTitle').textContent=page;
+  document.getElementById('otherSub').textContent=descriptions[page]||'Arcade features.';
+
+  const grid=document.getElementById('otherGrid');
+  grid.innerHTML='';
+
+  let chosen=cards;
+  if(page==='Favorites'){
+    const fav=JSON.parse(localStorage.getItem('arcade_favorites')||'[]');
+    chosen=cards.filter(c=>fav.includes(c.dataset.game));
+    if(!chosen.length){
+      grid.innerHTML='<p style="color:var(--muted)">No favorites yet. Add a favorite from a game card.</p>';
+      return;
+    }
+  }
+  if(page==='Recently Played'){
+    const recent=JSON.parse(localStorage.getItem('arcade_recent')||'[]');
+    chosen=recent.map(id=>cards.find(c=>c.dataset.game===id)).filter(Boolean);
+    if(!chosen.length){
+      grid.innerHTML='<p style="color:var(--muted)">Your played games will appear here.</p>';
+      return;
+    }
+  }
+  chosen.forEach(c=>grid.appendChild(makeCard(c)));
+}
+
+function makeCard(original){
+  const c=original.cloneNode(true);
+  const fav=JSON.parse(localStorage.getItem('arcade_favorites')||'[]');
+  let tag=document.createElement('button');
+  tag.textContent=fav.includes(c.dataset.game)?'★ Favorite':'☆ Favorite';
+  tag.style.cssText='margin:0 13px 12px;padding:7px 10px;border:1px solid #6751a6;background:#211b40;color:white;border-radius:8px;font-size:11px;cursor:pointer';
+  tag.className='favorite-toggle';
+  c.appendChild(tag);
+  return c;
+}
+
+function refreshHomeCards(){
+  cards.forEach(c=>{
+    if(!c.querySelector('.favorite-toggle')){
+      const fav=JSON.parse(localStorage.getItem('arcade_favorites')||'[]');
+      const tag=document.createElement('button');
+      tag.className='favorite-toggle';
+      tag.textContent=fav.includes(c.dataset.game)?'★ Favorite':'☆ Favorite';
+      tag.style.cssText='margin:0 13px 12px;padding:7px 10px;border:1px solid #6751a6;background:#211b40;color:white;border-radius:8px;font-size:11px;cursor:pointer';
+      c.appendChild(tag);
+    }
+  });
+}
+refreshHomeCards();
+
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('menuBtn').addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.getElementById('exploreBtn').addEventListener('click',()=>document.getElementById('gamesHeading').scrollIntoView({behavior:'smooth',block:'center'}));
+document.getElementById('viewAll').addEventListener('click',()=>showPage('Discover'));
+
+function filterCards(){
+  const q=search.value.trim().toLowerCase();let shown=0;
+  cards.forEach(c=>{
+    const ok=c.dataset.name.toLowerCase().includes(q);
+    const cat=activeCategory==='All'||c.dataset.category===activeCategory;
+    c.style.display=ok&&cat?'':'none';
+    if(ok&&cat)shown++;
+  });
+  document.getElementById('emptyNote').style.display=shown?'none':'block';
+}
+search.addEventListener('input',filterCards);
+
+document.querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');activeCategory=chip.dataset.category;filterCards();
+}));
+
+document.addEventListener('click',e=>{
+  const favButton=e.target.closest('.favorite-toggle');
+  if(favButton){
+    e.stopPropagation();
+    const card=favButton.closest('.game-card');
+    const id=card.dataset.game;
+    let fav=JSON.parse(localStorage.getItem('arcade_favorites')||'[]');
+    fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];
+    localStorage.setItem('arcade_favorites',JSON.stringify(fav));
+    refreshHomeCards();
+    favButton.textContent=fav.includes(id)?'★ Favorite':'☆ Favorite';
+    return;
+  }
+  const card=e.target.closest('.game-card');
+  if(card&&card.dataset.game)launchGame(card.dataset.game);
+});
+
+/* GAME ENGINE */
+const canvas=document.getElementById('gameCanvas');
+const ctx=canvas.getContext('2d');
+const W=900,H=506;
+const scoreEl=document.getElementById('score');
+const bestEl=document.getElementById('best');
+const levelEl=document.getElementById('level');
+const messageEl=document.getElementById('gameMessage');
+const helpEl=document.getElementById('gameHelp');
+
+const names={
+runner:'NEON RUNNER',
+galaxy:'GALAXY DRIFT',
+maze:'MYSTIC MAZE',
+quest:'PIXEL QUEST',
+blocks:'CYBER BLOCKS',
+turbo:'TURBO TRACK',
+verityhunt:'FIND THE VERITYS',
+verityclicker:'VERITY CLICKER'
+};
+const help={
+runner:'SPACE / UP / W or JUMP to jump over obstacles. Collect glowing coins.',
+galaxy:'Use WASD or arrow keys to fly. Avoid asteroids and collect energy.',
+maze:'Use WASD or arrow keys to move. Collect every crystal and reach the exit.',
+quest:'Use LEFT / RIGHT or A / D to move. SPACE / UP to jump. Stomp on enemies.',
+blocks:'Move the paddle with LEFT / RIGHT or A / D. Keep the ball in play.',
+turbo:'Use LEFT / RIGHT or A / D to steer. Avoid traffic and collect coins.',
+verityhunt:'Find every Verity of the requested color! Click the matching smiley balls.',
+verityclicker:'Click the big yellow Verity to earn coins. Buy upgrades to earn even more!'
+};
+
+let currentGame='',running=false,paused=false,gameOver=false;
+let score=0,best=0,level=1,frame=0;
+let player={},objects=[],keys={},touchState={};
+let raf=0,lastTime=0,delta=1;
+
+/* VERITY CHARACTERS AND GAMES */
+const verityColors=[
+  {name:'Yellow',color:'#ffe477'},
+  {name:'Blue',color:'#45baff'},
+  {name:'Purple',color:'#a875ff'},
+  {name:'Pink',color:'#ff75c8'},
+  {name:'Red',color:'#ff5353'},
+  {name:'Green',color:'#54e99b'},
+  {name:'Orange',color:'#ff9d45'}
+];
+
+let verityTarget='Yellow';
+let verityFound=0;
+let verityTotal=5;
+let verityClickPower=1;
+let verityAutoPower=0;
+let lastAutoSave=0;
+
+function drawVerity(x,y,color,r=25){
+  circle(x,y,r,color);
+
+  // Black dotted eyes
+  circle(x-r*.32,y-r*.16,3.5,'#111');
+  circle(x+r*.32,y-r*.16,3.5,'#111');
+
+  // Smile
+  ctx.strokeStyle='#111';
+  ctx.lineWidth=Math.max(2,r*.035);
+  ctx.beginPath();
+  ctx.arc(x,y+r*.03,r*.35,.15,Math.PI-.15);
+  ctx.stroke();
+}
+
+function makeVerityGrid(){
+  objects=[];
+  verityFound=0;
+  verityTarget=verityColors[Math.floor(Math.random()*verityColors.length)].name;
+
+  let targets=0;
+
+  for(let i=0;i<40;i++){
+    let color;
+
+    if(targets<verityTotal && (i>=35 || Math.random()<.17)){
+      color=verityTarget;
+      targets++;
+    }else{
+      color=verityColors[Math.floor(Math.random()*verityColors.length)].name;
+    }
+
+    objects.push({
+      type:'verity',
+      x:65+(i%8)*110,
+      y:85+Math.floor(i/8)*85,
+      color,
+      found:false
+    });
+  }
+
+  while(targets<verityTotal){
+    const available=objects.filter(o=>o.color!==verityTarget);
+    const chosen=available[Math.floor(Math.random()*available.length)];
+    if(!chosen)break;
+    chosen.color=verityTarget;
+    targets++;
+  }
+
+  messageEl.textContent='Find all '+verityTotal+' '+verityTarget+' Veritys!';
+}
+
+function makeVerityClicker(){
+  let saved={};
+  try{
+    saved=JSON.parse(localStorage.getItem('verity_clicker_save')||'{}');
+  }catch(e){}
+
+  score=Number(saved.coins)||0;
+  best=Number(saved.best)||0;
+  verityClickPower=Math.max(1,Number(saved.power)||1);
+  verityAutoPower=Math.max(0,Number(saved.auto)||0);
+  level=verityClickPower;
+
+  updateVerityShop();
+  messageEl.textContent='Click Verity to earn coins!';
+}
+
+function saveVerityClicker(){
+  localStorage.setItem('verity_clicker_save',JSON.stringify({
+    coins:Math.floor(score),
+    best:Math.max(best,Math.floor(score)),
+    power:verityClickPower,
+    auto:verityAutoPower
+  }));
+}
+
+function updateVerityShop(){
+  document.getElementById('buyClickUpgrade').textContent=
+    '⚡ Upgrade Click (Cost: '+(verityClickPower*50)+')';
+
+  document.getElementById('buyAutoUpgrade').textContent=
+    '🤖 Auto Click (Cost: '+((verityAutoPower+1)*100)+')';
+
+  document.getElementById('verityShopInfo').textContent=
+    'Click power: '+verityClickPower+
+    ' | Auto clicks per second: '+verityAutoPower;
+}
+
+document.getElementById('buyClickUpgrade').addEventListener('click',()=>{
+  if(currentGame!=='verityclicker')return;
+  const cost=verityClickPower*50;
+
+  if(score<cost){
+    messageEl.textContent='Not enough Verity Coins!';
+    return;
+  }
+
+  score-=cost;
+  verityClickPower++;
+  level=verityClickPower;
+  saveVerityClicker();
+  updateVerityShop();
+  updateHUD();
+  messageEl.textContent='Click power upgraded!';
+});
+
+document.getElementById('buyAutoUpgrade').addEventListener('click',()=>{
+  if(currentGame!=='verityclicker')return;
+  const cost=(verityAutoPower+1)*100;
+
+  if(score<cost){
+    messageEl.textContent='Not enough Verity Coins!';
+    return;
+  }
+
+  score-=cost;
+  verityAutoPower++;
+  saveVerityClicker();
+  updateVerityShop();
+  updateHUD();
+  messageEl.textContent='Auto click upgraded!';
+});
+
+function rnd(a,b){return Math.random()*(b-a)+a}
+function rect(x,y,w,h,color){
+  ctx.fillStyle=color;ctx.fillRect(x,y,w,h);
+}
+function circle(x,y,r,color){
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+}
+function drawText(t,x,y,size=18,color='#fff'){
+  ctx.fillStyle=color;ctx.font='bold '+size+'px Arial';ctx.fillText(t,x,y);
+}
+function key(k){
+  return !!keys[k]||!!touchState[k];
+}
+function hit(a,b){
+  return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+}
+function saveScore(){
+  if(score>best){
+    best=Math.floor(score);
+    localStorage.setItem('arcade_best_'+currentGame,best);
+  }
+}
+function updateHUD(){
+  scoreEl.textContent=Math.floor(score);
+  bestEl.textContent=Math.floor(best);
+  levelEl.textContent=level;
+}
+function launchGame(id){
+  currentGame=id;
+  homePage.hidden=true;otherPage.hidden=true;
+  gamePage.style.display='block';
+  document.getElementById('gameTitle').textContent=names[id];
+  helpEl.textContent=help[id];
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  sidebar.classList.remove('open');
+
+  let recent=JSON.parse(localStorage.getItem('arcade_recent')||'[]');
+  recent=[id,...recent.filter(x=>x!==id)].slice(0,8);
+  localStorage.setItem('arcade_recent',JSON.stringify(recent));
+
+  resetGame();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function stopGame(){
+  running=false;
+  cancelAnimationFrame(raf);
+}
+function backToArcade(){
+  if(currentGame==='verityclicker')saveVerityClicker();
+  stopGame();
+  gamePage.style.display='none';
+  homePage.hidden=false;otherPage.hidden=true;
+  document.querySelector('[data-page="Home"]').classList.add('active');
+  updateHUD();
+}
+document.getElementById('backToArcade').addEventListener('click',backToArcade);
+
+function resetGame(){
+  stopGame();
+  score=0;level=1;frame=0;gameOver=false;paused=false;
+  objects=[];keys={};touchState={};
+  player={x:100,y:350,w:32,h:32,vx:0,vy:0,ground:false};
+
+  document.getElementById('verityClickerControls').style.display=
+    currentGame==='verityclicker'?'block':'none';
+
+  if(currentGame==='runner'){
+    player.x=110;player.y=365;player.ground=true;
+  }
+  if(currentGame==='galaxy'){
+    player.x=100;player.y=235;
+  }
+  if(currentGame==='maze')createMaze();
+  if(currentGame==='quest')createQuestLevel();
+  if(currentGame==='blocks')createBlocks();
+  if(currentGame==='turbo'){
+    player.x=425;player.y=390;player.w=46;player.h=72;
+  }
+  if(currentGame==='verityhunt'){
+    verityTotal=5;
+    makeVerityGrid();
+  }
+  if(currentGame==='verityclicker'){
+    makeVerityClicker();
+  }
+
+  if(currentGame!=='verityclicker'){
+    best=Number(localStorage.getItem('arcade_best_'+currentGame)||0);
+  }
+
+  messageEl.textContent=currentGame==='verityhunt'?
+    'Find the matching Veritys!':'Game started!';
+
+  document.getElementById('pauseGame').textContent='Ⅱ Pause';
+  updateHUD();drawGame();
+  running=true;lastTime=0;raf=requestAnimationFrame(loop);
+}
+document.getElementById('restartGame').addEventListener('click',resetGame);
+
+function endGame(msg){
+  gameOver=true;running=false;saveScore();updateHUD();
+  messageEl.textContent=msg+' Press Restart to try again.';
+  drawGame();
+}
+function pauseGame(){
+  if(gameOver||!running)return;
+  paused=!paused;
+  document.getElementById('pauseGame').textContent=paused?'▶ Resume':'Ⅱ Pause';
+  messageEl.textContent=paused?'Game paused':'Game resumed';
+  if(!paused){lastTime=0;raf=requestAnimationFrame(loop)}
+}
+document.getElementById('pauseGame').addEventListener('click',pauseGame);
+
+window.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  keys[k]=true;
+  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
+});
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+document.querySelectorAll('[data-touch]').forEach(btn=>{
+  const k=btn.dataset.touch;
+  btn.addEventListener('pointerdown',e=>{e.preventDefault();touchState[k]=true});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,e=>{touchState[k]=false}));
+});
+
+canvas.addEventListener('pointermove',e=>{
+  if(currentGame!=='blocks'||!running)return;
+  const r=canvas.getBoundingClientRect();
+  player.x=(e.clientX-r.left)*W/r.width-player.w/2;
+  player.x=Math.max(0,Math.min(W-player.w,player.x));
+});
+
+canvas.addEventListener('pointerdown',e=>{
+  if(!running||paused||gameOver)return;
+
+  const r=canvas.getBoundingClientRect();
+  const x=(e.clientX-r.left)*W/r.width;
+  const y=(e.clientY-r.top)*H/r.height;
+
+  if(currentGame==='blocks'){
+    player.x=x-player.w/2;
+    player.x=Math.max(0,Math.min(W-player.w,player.x));
+    return;
+  }
+
+  if(currentGame==='verityclicker'){
+    // Only the large Verity is clickable.
+    if(Math.hypot(x-450,y-245)<90){
+      score+=verityClickPower;
+      if(score>best)best=Math.floor(score);
+      saveVerityClicker();
+      updateHUD();
+      messageEl.textContent='+'+verityClickPower+' Verity Coins!';
+    }
+    return;
+  }
+
+  if(currentGame==='verityhunt'){
+    const clicked=objects.find(o=>
+      o.type==='verity'&&!o.found&&
+      Math.hypot(x-o.x,y-o.y)<29
+    );
+
+    if(clicked){
+      if(clicked.color===verityTarget){
+        clicked.found=true;
+        verityFound++;
+        score+=10;
+        messageEl.textContent='Correct! '+verityFound+'/'+verityTotal+' found!';
+
+        if(verityFound>=verityTotal){
+          level++;
+          verityTotal=Math.min(5+level-1,15);
+          makeVerityGrid();
+          messageEl.textContent='Level complete! Find '+verityTotal+' Veritys!';
+        }
+      }else{
+        messageEl.textContent='Wrong color! Find the '+verityTarget+' Veritys!';
+      }
+
+      updateHUD();
+      drawGame();
+    }
+  }
+});
+
+function loop(time){
+  if(!running||paused)return;
+  delta=lastTime?Math.min((time-lastTime)/16.67,2):1;
+  lastTime=time;
+  frame++;
+  updateGame();
+  drawGame();
+  updateHUD();
+  if(running)raf=requestAnimationFrame(loop);
+}
+
+/* NEON RUNNER */
+function updateRunner(){
+  let speed=(5+Math.min(score/250,5))*delta;
+  if((key(' ')||key('arrowup')||key('w')||key('jump'))&&player.ground){
+    player.vy=-14;player.ground=false;
+  }
+  player.vy+=.65*delta;player.y+=player.vy*delta;
+  if(player.y>=365){player.y=365;player.vy=0;player.ground=true}
+  if(frame%65===0)objects.push({type:'obstacle',x:920,y:365,w:rnd(27,43),h:rnd(38,70)});
+  if(frame%95===0)objects.push({type:'coin',x:920,y:rnd(255,330),r:10});
+  objects.forEach(o=>o.x-=speed);
+  for(const o of objects){
+    if(o.type==='obstacle'&&hit(player,o)){endGame('You hit an obstacle!');return}
+    if(o.type==='coin'&&!o.taken&&Math.hypot(player.x+16-o.x,player.y+16-o.y)<o.r+18){
+      o.taken=true;score+=10;
+    }
+  }
+  objects=objects.filter(o=>o.x>-80&&!o.taken);
+  score+=.07*delta;
+}
+
+/* GALAXY DRIFT */
+function updateGalaxy(){
+  const speed=4+score/400;
+  if(key('arrowleft')||key('a'))player.x-=6*delta;
+  if(key('arrowright')||key('d'))player.x+=6*delta;
+  if(key('arrowup')||key('w'))player.y-=6*delta;
+  if(key('arrowdown')||key('s'))player.y+=6*delta;
+  player.x=Math.max(12,Math.min(W-45,player.x));
+  player.y=Math.max(12,Math.min(H-45,player.y));
+  if(frame%34===0)objects.push({type:'asteroid',x:rnd(25,W-25),y:-30,r:rnd(13,25),vy:speed});
+  if(frame%95===0)objects.push({type:'energy',x:rnd(25,W-25),y:-20,r:10,vy:speed});
+  objects.forEach(o=>o.y+=o.vy*delta);
+  for(const o of objects){
+    if(!o.taken&&Math.hypot(player.x+15-o.x,player.y+15-o.y)<o.r+14){
+      if(o.type==='asteroid'){endGame('Your ship was hit!');return}
+      o.taken=true;score+=20;
+    }
+  }
+  objects=objects.filter(o=>o.y<H+40&&!o.taken);
+  score+=.05*delta;
+}
+
+/* MYSTIC MAZE */
+const mazeLayout=[
+"###############",
+"#S....#.......#",
+"#.##..#.#####.#",
+"#....##.....#.#",
+"####....###.#.#",
+"#......#...##.#",
+"#.####.#.#....#",
+"#......#...#..#",
+"#.########.#..#",
+"#..........#E#",
+"###############"
+];
+function createMaze(){
+  objects=[];const size=34,ox=195,oy=60;
+  mazeLayout.forEach((row,y)=>[...row].forEach((ch,x)=>{
+    if(ch==='#')objects.push({type:'wall',x:ox+x*size,y:oy+y*size,w:size,h:size});
+    if(ch==='. ')objects.push({type:'crystal',x:ox+x*size+17,y:oy+y*size+17,taken:false});
+    if(ch==='. ')return;
+    if(ch==='.')objects.push({type:'crystal',x:ox+x*size+17,y:oy+y*size+17,taken:false});
+    if(ch==='S'){player.x=ox+x*size+4;player.y=oy+y*size+4}
+    if(ch==='E')objects.push({type:'exit',x:ox+x*size,y:oy+y*size,w:size,h:size});
+  }));
+  player.w=25;player.h=25;
+}
+function updateMaze(){
+  let dx=0,dy=0;
+  if(key('arrowleft')||key('a'))dx=-3.2;
+  if(key('arrowright')||key('d'))dx=3.2;
+  if(key('arrowup')||key('w'))dy=-3.2;
+  if(key('arrowdown')||key('s'))dy=3.2;
+  let nx={...player,x:player.x+dx};
+  if(!objects.some(o=>o.type==='wall'&&hit(nx,o)))player.x+=dx;
+  let ny={...player,y:player.y+dy};
+  if(!objects.some(o=>o.type==='wall'&&hit(ny,o)))player.y+=dy;
+
+  for(const o of objects){
+    if(o.type==='crystal'&&!o.taken&&hit(player,{x:o.x-9,y:o.y-9,w:18,h:18})){
+      o.taken=true;score+=25;
+    }
+    if(o.type==='exit'&&hit(player,o)){
+      if(!objects.some(a=>a.type==='crystal'&&!a.taken)){
+        score+=100;level++;createMaze();
+        messageEl.textContent='Maze cleared! New round!';
+      }else messageEl.textContent='Collect every crystal first!';
+    }
+  }
+}
+
+/* PIXEL QUEST */
+function createQuestLevel(){
+  objects=[
+    {type:'platform',x:0,y:455,w:900,h:51},
+    {type:'platform',x:100,y:380,w:110,h:16},
+    {type:'platform',x:260,y:320,w:105,h:16},
+    {type:'platform',x:420,y:375,w:110,h:16},
+    {type:'platform',x:580,y:300,w:105,h:16},
+    {type:'platform',x:735,y:365,w:110,h:16},
+    {type:'gem',x:140,y:345,w:18,h:18},
+    {type:'gem',x:300,y:285,w:18,h:18},
+    {type:'gem',x:460,y:340,w:18,h:18},
+    {type:'gem',x:620,y:265,w:18,h:18},
+    {type:'enemy',x:370,y:425,w:32,h:30,vx:1.5,minX:340,maxX:405},
+    {type:'enemy',x:650,y:425,w:32,h:30,vx:-1.4,minX:600,maxX:720},
+    {type:'door',x:830,y:390,w:35,h:65}
+  ];
+  player.x=30;player.y=400;player.vy=0;player.ground=false;
+}
+function updateQuest(){
+  let speed=4.5;
+  if(key('arrowleft')||key('a'))player.vx=-speed;
+  else if(key('arrowright')||key('d'))player.vx=speed;
+  else player.vx=0;
+  if((key(' ')||key('arrowup')||key('w')||key('jump'))&&player.ground){
+    player.vy=-13.5;player.ground=false;
+  }
+  player.vy+=.62*delta;player.x+=player.vx*delta;player.y+=player.vy*delta;
+  player.x=Math.max(0,Math.min(W-player.w,player.x));
+  player.ground=false;
+
+  for(const o of objects){
+    if(o.type==='platform'&&player.vy>=0&&player.x+player.w>o.x&&player.x<o.x+o.w&&player.y+player.h>=o.y&&player.y+player.h<=o.y+17){
+      player.y=o.y-player.h;player.vy=0;player.ground=true;
+    }
+    if(o.type==='gem'&&!o.taken&&hit(player,o)){o.taken=true;score+=20}
+    if(o.type==='enemy'&&!o.dead){
+      o.x+=o.vx*delta;
+      if(o.x<o.minX||o.x>o.maxX)o.vx*=-1;
+      if(hit(player,o)){
+        if(player.vy>1&&player.y+player.h<o.y+19){
+          o.dead=true;player.vy=-8;score+=30;
+        }else{endGame('A monster caught you!');return}
+      }
+    }
+    if(o.type==='door'&&hit(player,o)){
+      level++;score+=100;createQuestLevel();
+      messageEl.textContent='Level complete! Explore the next area.';
+      return;
+    }
+  }
+  if(player.y>H){endGame('You fell off the platforms!');return}
+  score+=.03*delta;
+}
+
+/* CYBER BLOCKS */
+function createBlocks(){
+  player={x:400,y:465,w:100,h:13};
+  objects=[{type:'ball',x:450,y:300,vx:4,vy:-4,r:9}];
+  for(let r=0;r<5;r++)for(let c=0;c<11;c++){
+    objects.push({type:'block',x:38+c*75,y:55+r*29,w:65,h:18,hp:1});
+  }
+}
+function updateBlocks(){
+  if(key('arrowleft')||key('a'))player.x-=8*delta;
+  if(key('arrowright')||key('d'))player.x+=8*delta;
+  player.x=Math.max(0,Math.min(W-player.w,player.x));
+  const b=objects.find(o=>o.type==='ball');
+  if(!b)return;
+  b.x+=b.vx*delta;b.y+=b.vy*delta;
+  if(b.x<b.r||b.x>W-b.r)b.vx*=-1;
+  if(b.y<b.r)b.vy=Math.abs(b.vy);
+  if(b.vy>0&&b.y+b.r>=player.y&&b.y-b.r<=player.y+player.h&&b.x>=player.x&&b.x<=player.x+player.w){
+    b.vy=-Math.abs(b.vy);
+    b.vx=((b.x-(player.x+player.w/2))/(player.w/2))*5;
+  }
+  if(b.y>H){endGame('You lost the ball!');return}
+  for(const o of objects){
+    if(o.type==='block'&&!o.dead&&b.x+b.r>o.x&&b.x-b.r<o.x+o.w&&b.y+b.r>o.y&&b.y-b.r<o.y+o.h){
+      o.dead=true;b.vy*=-1;score+=10;
+    }
+  }
+  objects=objects.filter(o=>!o.dead);
+  if(!objects.some(o=>o.type==='block')){
+    level++;score+=100;
+    objects=objects.filter(o=>o.type==='ball');
+    for(let r=0;r<Math.min(5+level,8);r++)for(let c=0;c<11;c++){
+      objects.push({type:'block',x:38+c*75,y:45+r*27,w:65,h:17});
+    }
+  }
+}
+
+/* TURBO TRACK */
+function updateTurbo(){
+  if(key('arrowleft')||key('a'))player.x-=6*delta;
+  if(key('arrowright')||key('d'))player.x+=6*delta;
+  player.x=Math.max(112,Math.min(742,player.x));
+  const speed=5+score/350;
+  if(frame%47===0)objects.push({type:'car',x:rnd(140,710),y:-90,w:45,h:75});
+  if(frame%88===0)objects.push({type:'coin',x:rnd(140,710),y:-25,r:11});
+  objects.forEach(o=>o.y+=speed*delta);
+  for(const o of objects){
+    if(o.type==='car'&&!o.taken&&hit(player,o)){endGame('Crash! Race over.');return}
+    if(o.type==='coin'&&!o.taken&&Math.hypot(player.x+23-o.x,player.y+35-o.y)<25){
+      o.taken=true;score+=25;
+    }
+  }
+  objects=objects.filter(o=>o.y<H+100&&!o.taken);
+  score+=.05*delta;
+}
+
+/* VERITY CLICKER UPDATE */
+function updateVerityClicker(){
+  score+=verityAutoPower/60*delta;
+  if(score>best)best=Math.floor(score);
+
+  // Save periodically rather than writing to storage every frame.
+  if(frame%60===0){
+    saveVerityClicker();
+    updateVerityShop();
+  }
+}
+
+/* GAME UPDATE */
+function updateGame(){
+  if(currentGame==='runner')updateRunner();
+  if(currentGame==='galaxy')updateGalaxy();
+  if(currentGame==='maze')updateMaze();
+  if(currentGame==='quest')updateQuest();
+  if(currentGame==='blocks')updateBlocks();
+  if(currentGame==='turbo')updateTurbo();
+  if(currentGame==='verityclicker')updateVerityClicker();
+}
+
+/* DRAWING */
+function drawBackground(){
+  rect(0,0,W,H,'#080817');
+  for(let i=0;i<55;i++){
+    const x=(i*173)%W;
+    const y=(i*89+frame*.3)%H;
+    circle(x,y,1,'#49416f');
+  }
+}
+function drawRunner(){
+  rect(0,435,W,71,'#171735');
+  rect(0,432,W,3,'#8d6bff');
+  for(let i=0;i<18;i++)rect((i*73-frame*5)%W,465,30,3,'#5044a8');
+  rect(player.x,player.y,player.w,player.h,'#a18bff');
+  circle(player.x+22,player.y+9,4,'#fff');
+  objects.forEach(o=>{
+    if(o.type==='obstacle')rect(o.x,o.y,o.w,o.h,'#ff477d');
+    if(o.type==='coin')circle(o.x,o.y,o.r,'#ffd85c');
+  });
+}
+function drawGalaxy(){
+  ctx.fillStyle='#70dcff';
+  ctx.beginPath();ctx.moveTo(player.x+32,player.y+15);
+  ctx.lineTo(player.x,player.y);ctx.lineTo(player.x+5,player.y+30);
+  ctx.closePath();ctx.fill();
+  objects.forEach(o=>{
+    if(o.type==='asteroid'){
+      circle(o.x,o.y,o.r,'#9c718d');circle(o.x-5,o.y-5,4,'#66516b');
+    }else circle(o.x,o.y,o.r,'#5effd3');
+  });
+}
+function drawMaze(){
+  objects.forEach(o=>{
+    if(o.type==='wall'){
+      rect(o.x,o.y,o.w,o.h,'#29265c');
+      rect(o.x+2,o.y+2,o.w-4,o.h-4,'#201e49');
+    }
+    if(o.type==='crystal'&&!o.taken)circle(o.x,o.y,8,'#5effe0');
+    if(o.type==='exit')rect(o.x,o.y,o.w,o.h,'#a14cff');
+  });
+  rect(player.x,player.y,player.w,player.h,'#ffe477');
+  drawText('COLLECT ALL CRYSTALS',15,27,15,'#aaaaff');
+}
+function drawQuest(){
+  objects.forEach(o=>{
+    if(o.type==='platform'){
+      rect(o.x,o.y,o.w,o.h,'#5143a8');rect(o.x,o.y,o.w,4,'#9a82ff');
+    }
+    if(o.type==='gem'&&!o.taken)circle(o.x+9,o.y+9,9,'#50ffe0');
+    if(o.type==='enemy'&&!o.dead){
+      rect(o.x,o.y,o.w,o.h,'#ff4d7b');
+      circle(o.x+8,o.y+9,3,'white');circle(o.x+23,o.y+9,3,'white');
+    }
+    if(o.type==='door'){
+      rect(o.x,o.y,o.w,o.h,'#ffd45b');rect(o.x+8,o.y+8,o.w-16,o.h-8,'#a66c38');
+    }
+  });
+  rect(player.x,player.y,player.w,player.h,'#a58bff');
+}
+function drawBlocks(){
+  objects.forEach(o=>{
+    if(o.type==='block')rect(o.x,o.y,o.w,o.h,['#a56aff','#4bcfff','#ff65a8','#5cffc6'][Math.floor(o.y/29)%4]);
+    if(o.type==='ball')circle(o.x,o.y,o.r,'#fff');
+  });
+  rect(player.x,player.y,player.w,player.h,'#a18bff');
+}
+function drawTurbo(){
+  rect(100,0,700,H,'#17172c');
+  for(let i=0;i<8;i++){
+    const y=(i*90+frame*8)%H;
+    rect(445,y,8,45,'#aaaaff');
+  }
+  rect(100,0,5,H,'#5144c9');rect(795,0,5,H,'#5144c9');
+  rect(player.x,player.y,player.w,player.h,'#a18bff');
+  rect(player.x+8,player.y+10,30,20,'#c9f8ff');
+  objects.forEach(o=>{
+    if(o.type==='car'){
+      rect(o.x,o.y,o.w,o.h,'#ff477d');
+      rect(o.x+7,o.y+10,o.w-14,15,'#ffd3e0');
+    }
+    if(o.type==='coin')circle(o.x,o.y,o.r,'#ffdf59');
+  });
+}
+
+/* FIND THE VERITYS DRAWING */
+function drawVerityHunt(){
+  drawText('FIND THE '+verityTarget.toUpperCase()+' VERITYS!',250,35,22,'#ffe477');
+
+  objects.forEach(o=>{
+    if(o.type==='verity'){
+      const color=verityColors.find(c=>c.name===o.color);
+      drawVerity(o.x,o.y,o.found?'#414158':color.color,24);
+      if(o.found){
+        ctx.strokeStyle='#8c82bd';
+        ctx.lineWidth=2;
+        ctx.beginPath();
+        ctx.moveTo(o.x-12,o.y-12);
+        ctx.lineTo(o.x+12,o.y+12);
+        ctx.moveTo(o.x+12,o.y-12);
+        ctx.lineTo(o.x-12,o.y+12);
+        ctx.stroke();
+      }
+    }
+  });
+
+  drawText('FOUND: '+verityFound+'/'+verityTotal,365,490,19,'#fff');
+}
+
+/* VERITY CLICKER DRAWING */
+function drawVerityClicker(){
+  circle(450,245,130,'#24204c');
+  circle(450,245,108,'#393064');
+
+  // Main clickable yellow Verity
+  drawVerity(450,245,'#ffe477',85);
+
+  drawText('CLICK VERITY!',365,390,25,'#ffe477');
+  drawText('COINS: '+Math.floor(score),365,430,22,'#ffffff');
+  drawText('+'+verityClickPower+' PER CLICK',370,460,17,'#bba5ff');
+}
+
+function drawGame(){
+  drawBackground();
+  if(currentGame==='runner')drawRunner();
+  if(currentGame==='galaxy')drawGalaxy();
+  if(currentGame==='maze')drawMaze();
+  if(currentGame==='quest')drawQuest();
+  if(currentGame==='blocks')drawBlocks();
+  if(currentGame==='turbo')drawTurbo();
+  if(currentGame==='verityhunt')drawVerityHunt();
+  if(currentGame==='verityclicker')drawVerityClicker();
+
+  if(paused){
+    rect(0,0,W,H,'rgba(0,0,0,.65)');
+    drawText('PAUSED',W/2-70,H/2,36,'#c4a9ff');
+  }
+  if(gameOver){
+    rect(0,0,W,H,'rgba(0,0,0,.65)');
+    drawText('GAME OVER',W/2-110,H/2,36,'#ff8bba');
+  }
+}
+
+/* INITIALIZATION */
+</script>
+</body>
+</html>
